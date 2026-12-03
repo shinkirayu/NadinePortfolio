@@ -324,10 +324,10 @@
     <img class="ec-shot" src="assets/ec-22.png" alt="EyeCon game UI screenshot 2" style="left:984.19px;top:8084px">
     <img class="ec-shot" src="assets/ec-23.png" alt="EyeCon game UI screenshot 4" style="left:984.19px;top:8358.97px">
 
-    <img class="proponent" src="assets/awi.png" alt="Awi" style="left:625px">
-    <img class="proponent" src="assets/kryu.png" alt="Kryu" style="left:791.52px">
+    <a class="proponent proponent-link" href="https://gibbon-5ynys5.my.canva.site/dyncyportfolio" target="_blank" rel="noopener noreferrer" aria-label="Awi's portfolio (opens in a new tab)" title="Awi's portfolio" style="left:625px"><img src="assets/awi.png" alt=""></a>
+    <a class="proponent proponent-link" href="https://kirayuportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Kryu's portfolio (opens in a new tab)" title="Kryu's portfolio" style="left:791.52px"><img src="assets/kryu.png" alt=""></a>
     <img class="proponent" src="assets/nadine.png" alt="Nadine" style="left:973.24px">
-    <img class="proponent" src="assets/nica.png" alt="Nica" style="left:1139.39px">
+    <a class="proponent proponent-link" href="https://nicaportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Nica's portfolio (opens in a new tab)" title="Nica's portfolio" style="left:1139.39px"><img src="assets/nica.png" alt=""></a>
   </section>
 
   <!-- ============ FOOTER ============ -->
@@ -398,7 +398,7 @@
   if (still.matches) document.querySelectorAll('video[autoplay]').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
 
   // click artwork to enlarge it. decor = files that are backgrounds or ornaments, so they stay unclickable
-  const decor = /(stripes|paper\.|navy|clouds|ec-e\d|sf-e|shield|eye\.png|mail|phone|arch-pattern|note|bubble|balloon|dc-title|eyecon-logo)/;
+  const decor = /(stripes|paper\.|navy|clouds|ec-e\d|sf-e|shield|eye\.png|mail|phone|arch-pattern|note|bubble|balloon|dc-title|eyecon-logo|awi|kryu|nica)/;
   const art = new Set([...document.querySelectorAll('.stage section img')]
     .filter(img => !decor.test(img.getAttribute('src')))
     .map(img => img.closest('.crop') || img));  // cropped sprites enlarge as the visible crop, not the whole file

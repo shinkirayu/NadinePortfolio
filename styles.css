@@ -236,3 +236,9 @@ a.blue:hover { color: #0010a2; }
 .ec-shot { position: absolute; width: 419.008px; height: 235.624px; box-shadow: -10px 5px 4px rgba(67, 4, 4, .25); object-fit: cover; }
 .sb { position: absolute; width: 132.634px; height: 132.634px; object-fit: cover; }
 .proponent { position: absolute; top: 9879px; width: 134.611px; height: 134.611px; object-fit: cover; }
+/* avatars that link to a teammate's own portfolio: same grow-and-glow hover as the clickable artwork */
+.proponent-link { display: block; border-radius: 50%; cursor: pointer; transition: scale .2s, filter .2s; }
+.proponent-link img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.proponent-link:hover, .proponent-link:focus-visible { scale: 1.12; z-index: 5; filter: drop-shadow(0 0 12px #ffc544); }
+.proponent-link:focus-visible { outline: 5px dashed var(--blue); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .proponent-link { transition: none; } }
