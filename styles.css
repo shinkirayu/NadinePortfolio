@@ -16,7 +16,7 @@ body { background: #fff; overflow-x: clip; }  /* clip: the mirrored sides can't 
 .stage {
   position: relative;
   width: 1920px;
-  height: 10312px;
+  height: 11559px;
   margin: 0 auto;   /* centred; backgrounds spill into the side space, body hides the rest */
   zoom: var(--z, 1);
   font-family: var(--font-body);
@@ -88,8 +88,38 @@ img.a { max-width: none; object-fit: cover; }
 .concept p + p { margin-top: 6px; }
 
 /* EyeCon description: 29px = body size, 40px = name size */
-.ec-desc { left: 380px; top: 7926px; width: 1160px; text-align: center; font-size: 28px; line-height: 36px; }
+.ec-desc { left: 380px; top: 9087.24px; width: 1160px; text-align: center; font-size: 28px; line-height: 36px; }
 .ec-desc strong { font-size: 36px; line-height: 0; }
+
+/* 3D models */
+.pedestal { transform: rotate(1.47deg); box-shadow: none; filter: drop-shadow(-9px 9px 2px rgba(0, 0, 0, .25)); }
+.models-title { left: 620px; top: 7763px; width: 729px; text-align: center; font-size: 62px; line-height: 1.3; }
+.model3d { --poster-color: transparent; background: none; cursor: grab; z-index: 2; }
+.model3d:active { cursor: grabbing; }
+.model3d:focus:not(:focus-visible) { outline: none; }
+.model-big { display: block; width: 100vw; height: 100vh; background: none; cursor: grab; }  /* whole tab, so zooming in never clips */
+/* 3D view: no card behind the model, it floats over the dimmed page */
+.lightbox-view:has(.model-big) { cursor: auto; background: none; border: 0; padding: 0; animation: none !important; }
+/* backdrop fades in and out with the flying model */
+.lightbox:has(.model-big)::backdrop { animation: dim-in .7s ease-out both; }
+.lightbox.closing::backdrop { animation: dim-out 1.1s cubic-bezier(.45, 0, .2, 1) both; }
+.lightbox:has(.model-big) .lightbox-close { animation: dim-in .5s .3s both; }
+.lightbox.closing .lightbox-close { opacity: 0; transition: opacity .2s; }
+@keyframes dim-in { from { opacity: 0; } }
+@keyframes dim-out { to { opacity: 0; } }
+.model-shot { position: absolute; object-fit: cover; box-shadow: -10px 5px 4px rgba(67, 4, 4, .25); }
+
+/* EyeCon "click to play" */
+.play-link { display: block; z-index: 4; cursor: pointer; transform-origin: 50% 70%; transition: scale .2s, filter .2s; }
+.play-link.wiggle-now { animation: logo-wiggle 2.4s ease-in-out infinite; }
+.play-link:hover, .play-link:focus-visible { scale: 1.08; filter: drop-shadow(0 0 14px #ffc544); animation-play-state: paused; }
+.play-link:focus-visible { outline: 5px dashed var(--blue); }
+@keyframes logo-wiggle { 0%, 60%, 100% { rotate: 0deg; } 66% { rotate: -5deg; } 74% { rotate: 5deg; } 82% { rotate: -3deg; } 90% { rotate: 2deg; } }
+.play-tag { padding: 6px 0; color: #6b46c1; font-size: 34px; text-shadow: 0 0 6px #fff, 0 0 2px #fff; white-space: nowrap; pointer-events: none;
+  rotate: 6deg; opacity: 0; scale: .4; transform-origin: 0 50%; z-index: 3; transition: opacity .3s, scale .45s cubic-bezier(.2, .8, .3, 1.5); }
+.play-tag.show { opacity: 1; scale: 1; animation: tag-bob 1.6s .5s ease-in-out infinite alternate; }
+@keyframes tag-bob { to { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .play-link.wiggle-now, .play-tag.show { animation: none; } .play-tag { transition: none; } }
 
 /* sway: skew leaves everything at y=150 fixed, so string tops stay put. deg = swing size */
 .sway { position: absolute; inset: 0; transform-origin: 0 150px; animation: sway 3s ease-in-out infinite alternate; will-change: transform; }
@@ -192,7 +222,8 @@ button.chat-mascot { border: 0; padding: 0; background: none; cursor: pointer; b
 .lightbox::backdrop { background: rgba(45, 14, 8, .86); }
 .lightbox-view { background: #fff4e1; padding: 12px; border: 5px solid #592204; border-radius: 20px; }
 .lightbox[open] .lightbox-view { animation: pop-bubble .35s both; }
-.lightbox-close { position: absolute; top: 16px; right: 20px; width: 48px; height: 48px; border: 3px solid #592204; border-radius: 50%; background: #fff4e1; color: #592204; font: 32px/1 var(--font-body); cursor: pointer; }
+.lightbox-close { position: absolute; z-index: 2; top: 16px; right: 20px; width: 48px; height: 48px; border: 3px solid #592204; border-radius: 50%; background: #fff4e1; color: #592204; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.lightbox-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 html:has(.lightbox[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .zoomable { transition: none; } .lightbox[open] .lightbox-view { animation: none; } }
 
@@ -235,7 +266,7 @@ a.blue:hover { color: #0010a2; }
 .mp-card { position: absolute; width: 203.031px; height: 360.944px; box-shadow: -10px 5px 2px rgba(103, 7, 7, .25); object-fit: cover; }
 .ec-shot { position: absolute; width: 419.008px; height: 235.624px; box-shadow: -10px 5px 4px rgba(67, 4, 4, .25); object-fit: cover; }
 .sb { position: absolute; width: 132.634px; height: 132.634px; object-fit: cover; }
-.proponent { position: absolute; top: 9879px; width: 134.611px; height: 134.611px; object-fit: cover; }
+.proponent { position: absolute; top: 11040.2px; width: 134.611px; height: 134.611px; object-fit: cover; }
 /* avatars that link to a teammate's own portfolio: same grow-and-glow hover as the clickable artwork */
 .proponent-link { display: block; border-radius: 50%; cursor: pointer; transition: scale .2s, filter .2s; }
 .proponent-link img { display: block; width: 100%; height: 100%; object-fit: cover; }
